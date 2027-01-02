@@ -1,6 +1,6 @@
 # Übergabe: Plan 0098, Etappe 3, und Übernahmen aus 0106 und 0108
 
-Stand 2027-01-02, Branch `claude/optimistic-thompson-2wij23`. Der Nutzer führt alle Arbeit am Zwergenplan in der Session „Seitenexploration durch Modelle“ zusammen. Diese Datei enthält, was sonst nur im Container der bisherigen Session lag. Sie darf gelöscht werden, sobald alles übernommen ist.
+Stand 2027-01-02, Branch `claude/optimistic-thompson-2wij23`. Alle Arbeit am Zwergenplan läuft ab jetzt in der Session zu Plan 0110 zusammen (Branch `claude/friendly-keller-u6an41`, dort liegt der Plan). Diese Datei enthält, was sonst nur im Container der bisherigen Session lag. Wer übernimmt, trägt den Stand in die Pläne ein und löscht sie mit dem Commit, der Etappe 3 abschließt.
 
 ## Was fertig ist
 
@@ -9,36 +9,36 @@ Stand 2027-01-02, Branch `claude/optimistic-thompson-2wij23`. Der Nutzer führt 
 
 ## Was bis `main` fehlt
 
-1. **Die 58 Adressen (D5.1) sind nicht bestanden.** Keine als falsch beurteilte kam herein, aber 7 von rund 46 passenden fehlen (etwa 15 %, erlaubt sind 10 %):
+1. **Die 58 Adressen (D5.1) sind nicht bestanden.** Von den 55 als passend beurteilten Adressen (48 Websites) zählen 46 Websites: `eck-cafe.net` ist in Wartung, `vhs-veitsbronn.de` veröffentlicht derzeit keine Termine, beide sind also zu Recht verworfen. Auch `lorenz-oberasbach.de`, `christkoenig-fuerth.de` (samt `sbfuerthwest.kirche-bamberg.de`) und `st-matthaeus-n.de` gelten als gefunden; sie stehen im Katalog, und der Richter erkannte sie als Dublette. 7 von 46 fehlen (etwa 15 %, erlaubt sind 10 %):
    - HTTP 429: `diakonie-fuerth.de`, `tv-fuerth-1860.de`, `st-karl-nuernberg.de`. Dafür ist D5.4 gebaut, **an diesen Websites aber noch nicht nachgemessen**. Bestehen alle drei, bleiben 4 von 46 (etwa 9 %).
    - `hebammenhaus.de`: Der Veranstalter ist nicht belegt.
    - `tsv-cadolzburg.de`: Die Seite nennt keinen Ort.
    - `intercultura-nuernberg.de`: Die Zeilen nennen den Wochentag nicht.
    - `vhs-sl-fuerth.de`: Die Notiz über weggelassene Orte hat mehr als 200 Zeichen; das löst Plan 0106, E2.
-   - Offen sind beide Adressen von `ebw-fuerth.de`: Der Geocoder antwortete mit HTTP 629, später wieder normal.
+   - **Falsch aufgenommen:** nichts, aber von den drei als falsch beurteilten Adressen ist erst `vhs-erlangen.de` gemessen. Beide von `ebw-fuerth.de` (Dachverband, der wichtigste Fehlerfall) sind offen, weil der Geocoder mit HTTP 629 antwortete; später antwortete er wieder. D5.1 ist erst bestanden, wenn auch sie draußen bleiben.
    - Die Nachmessung (diese vier Hosts und `musikschule-fuerth.de`, das im Eval an 429 scheiterte) war eingereiht und ist auf Wunsch der übernehmenden Session abgesagt. Skript unten.
-2. **Freigabe durch den Prüfer (D5.3)** ist nicht begonnen. Er beurteilt die zusätzlichen Aufnahmen beider Eval-Läufe, den Zweifelsfall „Frauenfrühstück“ des Caritasverbands und 40 Verworfene. Die Listen stehen unten. In `opus-low` noch ohne Urteil: MAWIBA Fürth, TV Vach 1903, Hebammenpraxis Venusweg, Caritasverband Nürnberg, Pfarrverband Nürnberg-Südwest/Stein.
-3. **Zwei Trockenläufe des Nachtlaufs mit den Aufnahmen (D5, Punkt 4)** sind nicht begonnen.
-4. **`main` übernehmen.** Ein Probelauf gegen `492a446e` ergab Konflikte in `docs/adr/0063-abruf-ohne-feste-zahl.md`, `docs/architecture.md` und `scripts/pipeline/io/browser.ts`.
-5. **Rest von D6:** ADR 0066 annehmen und in ADR 0033 und 0051 (Punkte 2 und 5) darauf verweisen; Nachträge in ADR 0062, 0060 und 0063 (Punkt 8), `CLAUDE.md`, Skill, `architecture.md` und Plan 0050 (S5 und S6 gehen in 0098 auf); die Zeilen der Evals in `evals/results.md`; die Tokenzahl der größten Nachricht ans Bewerten in Plan 0102; `DISCOVER_CONCURRENCY: 8` in `discover.yml`, denn so liefen die Messungen.
-6. **Zuletzt der Cron** `30 8 1-7 * *` in `discover.yml` und `entdeckt` = 2026-12-31 für Nürnberg und Fürth, geschrieben vom Projektcode, damit der Monatslauf noch im Januar sucht.
+2. **Der volle Lauf mit der gewählten Einstellung** (Suche `high`, Lesen `low`): Stand siehe unten unter „Läufe“. Steht dort „Kein Bericht vorhanden“, lief er beim Schreiben noch oder brach ab und muss vor der Freigabe wiederholt werden (Befehl ganz unten).
+3. **Freigabe durch den Prüfer (D5.3)** ist nicht begonnen. Er beurteilt die zusätzlichen Aufnahmen beider Eval-Läufe, den Zweifelsfall „Frauenfrühstück“ des Caritasverbands und 40 Verworfene. Die Listen stehen unten, für jeden Lauf mit Bericht. Die Gründe der Verwerfungen stehen nicht dabei, der Prüfer soll sie ohnehin nicht kennen. In `opus-low` noch ohne Urteil: MAWIBA Fürth, TV Vach 1903, Hebammenpraxis Venusweg, Caritasverband Nürnberg, Pfarrverband Nürnberg-Südwest/Stein.
+4. **Zwei Trockenläufe des Nachtlaufs mit den Aufnahmen (D5, Punkt 4)** sind nicht begonnen.
+5. **`main` übernehmen.** Ein Probelauf gegen `492a446e` ergab Konflikte in `docs/adr/0063-abruf-ohne-feste-zahl.md`, `docs/architecture.md` und `scripts/pipeline/io/browser.ts`.
+6. **Rest von D6:** ADR 0066 annehmen und in ADR 0033 und 0051 (Punkte 2 und 5) darauf verweisen; Nachträge in ADR 0062, 0060 und 0063 (Punkt 8), `CLAUDE.md`, Skill, `architecture.md` und Plan 0050 (S5 und S6 gehen in 0098 auf); die Zeilen der Evals in `evals/results.md`; die Tokenzahl der größten Nachricht ans Bewerten in Plan 0102; `DISCOVER_CONCURRENCY: 8` in `discover.yml`, denn so liefen die Messungen.
+7. **Zuletzt der Cron** `30 8 1-7 * *` in `discover.yml` und `entdeckt` = 2026-12-31 für Nürnberg und Fürth, geschrieben vom Projektcode. Nicht der Tag des Commits: Mit einem Tag im Januar gälte der Januar als erledigt (Plan 0098, D4). Kommt der Cron erst nach dem 7. Januar auf `main`, sucht der erste Monatslauf im Februar; dann genügt der Tag des Commits.
 
 Bewusst offen: `adoptedOn` (`lib/units.ts`, siehe Arch-Review D1 bis D3). Danach folgt Etappe 4.
 
 ## Freigaben und offene Fragen
 
-Wortlaut des Nutzers in der bisherigen Session:
+In der bisherigen Session hat der Nutzer freigegeben:
 
-- „Ja, ziehe das alles durch.“ Das galt `pnpm schema:export` samt den erzeugten Dateien in `schema/` auf dem Branch und dem Rest von Plan 0098 (Etappen 2 bis 4).
-- „Wenn alles passt, setz die Änderungen später live“. Das galt dem Entdecken: nach bestandenen Messungen ohne weitere Rückfrage auf `main`, samt Monatslauf. Besteht eine Messung nicht, geht es nicht live.
-- „Um Termine von der Seite zu lesen, ist Hi. Zu viel bei Opus 5.6. Nimm auch Low dafür. Oder Sonnet auf Medium oder High. Kann man da was parallelisieren?“
-- „Zu 2: warum streichen wir die Kette nicht und setzen die Zeit auf 4h hoch?“ und „Kann man nicht anders noch verhindern, dass bei dem langen Lauf irgendwie Daten verloren gehen?“
+- `pnpm schema:export` samt den erzeugten Dateien in `schema/` auf dem Branch und die Arbeit an den Etappen 2 bis 4 von Plan 0098 (2026-12-30).
+- Das Entdecken samt Monatslauf ohne weitere Rückfrage auf `main` zu bringen, **wenn alle Messungen bestehen** (2027-01-02). Besteht eine nicht, geht es nicht live.
+- Termine beim Entdecken mit Opus `low` zu lesen.
 
 Gefragt, aber nicht beantwortet:
 
 - **Pflege:** ein Lauf mit drei gesicherten Runden zu je 80 Minuten statt der Selbststarts. Entwurf: Im Job `entdecken` laufen drei Runden `pnpm pipeline pflege`, nach jeder wird der Stand als Artefakt gesichert; `veroeffentlichen` nimmt auch nach einem Abbruch den letzten gesicherten Stand; der Job `naechste_etappe` entfällt; Zeitlimit des Jobs etwa 330 statt 170 Minuten. Zu prüfen ist, dass zwischen den Runden nichts doppelt angehängt wird. Betroffen: Plan 0104 (E10), `discover-workflow.test.ts`. Nichts davon ist umgesetzt.
-- **Frankenkids, Push 2** (Plan 0108): Die Zusage gab der Nutzer in der Session „Franken-Kits Adapter und Rechtslage“ für deren geplante Aufgabe, nicht hier.
-- **Kategorien:** Die Session „Umstrukturierung der Angebotskategorien“ wartet auf die Wahl zwischen ihren Mockups (13 A oder B, 19 A oder B, 23 A oder B), auf den Platz für 12 Kulturangebote ohne Einzeltermin und darauf, ob Veranstaltungen in der normalen Liste bleiben. Empfohlen hat sie 13 B, 19 A, 23 A mit B, „Krabbel- & Spielgruppen“ und „in beiden zeigen“.
+- **Frankenkids, Push 2** (Plan 0108): Die Zusage galt der geplanten Aufgabe der Session, die Push 1 umsetzte, nicht dieser.
+- **Kategorien:** Eine weitere Session wartet auf die Wahl zwischen ihren Mockups (13 A oder B, 19 A oder B, 23 A oder B), auf den Platz für 12 Kulturangebote ohne Einzeltermin und darauf, ob Veranstaltungen in der normalen Liste bleiben. Empfohlen hat sie 13 B, 19 A, 23 A mit B, „Krabbel- & Spielgruppen“ und „in beiden zeigen“.
 
 ## Übergabe zu Plan 0106 (von dessen Session)
 
@@ -99,75 +99,75 @@ Aufgenommen (ID, Fund-Adresse, erstes Angebot):
 - `pfarrei-st-martin-nuernberg`: https://st-martin-nuernberg.de/gemeinde/kinderjugend/miniclubs – Kleinkindergottesdienst in St. Martin, 10.01.2027
 - `pfarrverband-nuernberg-suedwest-stein`: https://www.pvnsws.de/aktiv-sein/kinder-familien/ – Eltern-Kind-Gruppe Stein (montags), 04.01.2027
 
-Verworfen (Name, Adresse):
+Verworfen (Adresse):
 
-- Evangelisches Bildungswerk: https://www.evangelische-termine.de/veranstaltungen?vid=836&itemsPerPage=10000
-- Langenzenn - Stadtkirche: https://www.evangelische-termine.de/veranstaltungen?vid=821&itemsPerPage=10000
-- Puschendorf - St.Wolfgang: https://www.evangelische-termine.de/veranstaltungen?vid=825&itemsPerPage=10000
-- www.stadtteilnetzwerke-fuerth.de: https://www.stadtteilnetzwerke-fuerth.de/
-- Die Eltern-Kind-Treffs im Mütterzentrum: http://www.muetterzentrum-fuerth.de/index.php/kurse-kopie.html
-- www.kurz.de: http://www.kurz.de/de/
-- Kursangebot Schwangerschaft und Babyzeit im Mütterzentrum: http://www.muetterzentrum-fuerth.de/index.php/mehrgenerationenhaus_muetterzentrum_fuerth_fabel.html
-- Evangelische Kirchengemeinden – Eltern-Kind-Gruppen: https://www.ebw-fuerth.de/veranstaltungen-in-den-mitgliedseinrichtungen/
-- https://www.fuerth.de/desktopdefault.aspx/tabid-39/287_read-4091/: https://www.fuerth.de/desktopdefault.aspx/tabid-39/287_read-4091/
-- Sportboot-Ausbildungs-Zentrum: http://www.sportbootausbildungszentrum.de/
-- Kurse und Therapien der Hebammenpraxis & Zentrum für Familiensport: https://www.hebammen-fuerth.de/
-- Eltern-Kind-Kurse und mehr mit Simone Richter: https://www.herzenskinder-fuerth.de/
-- Shiatsu in der Hebammenpraxis mit Rose Bradfield: http://www.hebammen-fuerth.de/Team/Rose-Bradfield
-- Offene Computersprechstunde und Elternkurse des Mütterzentrums: http://www.muetterzentrum-fuerth.de/index.php/fuer-erwachsene.html
-- Windelhäusla - Dein Familien-Fachgeschäft im Landkreis Fürth: https://www.kikudoo.com/windelhausla
-- Kinderhaus-Verein e.V. Cadolzburg: https://www.kinderhaus-cadolzburg.de/Unser-Kursangebot/
-- Freiraum Fürth: https://freiraum-fuerth.de/Kurse-Gruppen-A-Z/
-- MAWIBA mit Kathrin in Fürth: https://www.kikudoo.com/mawiba-mit-kathrin-furth
-- Ninas Mawiba: https://www.kikudoo.com/ninas_mawiba
-- Hebammenpraxis Drachenkinder: https://www.drachenkinder-furth.de/de/kurse
-- Kirchengemeinde St. Lorenz Oberasbach: https://www.lorenz-oberasbach.de/da-ist-was-los/familien
-- Bindungsorientierte Familienbegleitung: https://www.bindungsorientierte-familienbegleitung.de/fenkid-kurse-fuerth
-- Familienzentrum Stein: http://www.familienzentrum-stein.de/angebot/musikgarten/
-- MTV Stadeln e.V. - Turnabteilung: https://mtvstadeln-turnen.de/eltern_kind_turnen.htm
-- Kilili: https://www.kilili.de/kurse
-- Kinderhaus-Verein e.V. Cadolzburg: https://kinderhaus-cadolzburg.de
-- herzenskinder-fuerth: https://www.herzenskinder-fuerth.de/babykurse
-- Familienzentrum Stein e.V.: http://www.familienzentrum-stein.de/krabbelgruppe/
-- CVJM Fürth: http://cvjm-fuerth.de/angebote/kindergruppen/krabbelgruppe.html
-- Evang.-Luth. Kirchengemeinde St. Veit Veitsbronn: https://www.veitsbronn-evangelisch.de/termine/gruppen
-- Evang.-Luth. Kirchengemeinde Veitsbronn und Obermichelbach (St. Veit): http://www.st-veit-veitsbronn.de/mutterkindgruppe.html
-- CVJM Fürth: https://www.cvjm-fuerth.de/krabbelgruppe
-- Evang.-Luth. Kirchengemeinde Maria-Magdalena Fürth: https://www.maria-magdalena-fuerth.de/gemeindegruppen/krabbelgruppe
-- Pfarrei Christkönig Fürth: https://christkoenig-fuerth.de/menu-2-christkoenig-fierth/06-gruppen-und-kreise-christkoenig/krabbelgruppe
-- Evang.-Luth. Kirchengemeinde St. Markus Oberasbach: https://www.st-markus-oberasbach.de/system/files/dateien/oa_gb_8_web.pdf
-- Pfarrei Christkönig Fürth: https://sbfuerthwest.kirche-bamberg.de/menu-2-christkoenig-fierth/06-gruppen-und-kreise-christkoenig/krabbelgruppe
-- Pfarrei St. Nikolaus Fürth: https://www.st-nikolaus-fuerth.de/gemeindeleben/eltern_kind_gruppe.html
-- Evang.-Luth. Kirchengemeinde St. Michael Fürth: https://www.stmichael-fuerth.de/unsere-gemeinde/miniclub
-- KECK - kultur im eckstein: https://www.evangelische-termine.de/veranstaltungen?vid=1535&itemsPerPage=10000
-- Katholische Erwachsenenbildung MittenInFranken: http://www.keb-nuernberg.de/
-- Kircheneintrittsstelle: http://www.kircheneintrittsstelle-nuernberg.de/
-- Nürnberg - St. Martha: http://www.stmartha.de
-- evangelische stadtakademie nürnberg: https://www.evangelische-stadtakademie-nuernberg.de
-- Entscheiden und Handeln - Für eine Kirche mit Zukunft im Erzbistum Bamberg: https://kirchemitzukunft.de/index.html
-- Ökumenisches Trauer-Café in der Paul-Gerhardt-Kirche in Langwasser: https://www.evangelisch-in-langwasser.de/pgk-aktuelles.html
-- Kirchenjahr: https://katholisch.de/dossier/122-kirchenjahr
-- Windelhäusla - Dein Familien-Fachgeschäft im Landkreis Fürth: https://www.kikudoo.com/windelhausla
-- Kilili: https://www.kilili.de/kurse
-- Familienbegleitung Sissi Oettl: https://www.kikudoo.com/sissioettl
-- familie.individuell: https://www.kikudoo.com/thekla-familienberatung-anna-held
-- spass-im-wasser.de: https://www.kikudoo.com/spass-im-wasser
-- Nestherz: https://www.nestherz.de/kurse-vor-ort/
-- St. Lukas Nürnberg: https://www.st-lukas-nuernberg.de/category/gruppenkreise/kinder/
-- die familienbande: https://www.diefamilienbande.de/adresse/
-- Schwimmschule Wasserperle: https://wasserperle.info/schwimmkurse/babyschwimmen/
-- Nikodemuskirche Nürnberg-Röthenbach: https://pfar-rer.de/roethenbach-nikodemuskirche/
-- Die Familienbande – Hebammenpraxis und Familienzentrum: https://diefamilienbande.de/index.php?Itemid=5&agb=38746&aid=29826&cid=43&formtemplate=ruecktritt&image=654&item_id=43&option=com_ext_form&titeltemplate=k2
-- HebammenZentrum Nürnberg: https://hebammenzentrum-nuernberg.de/kurse/
-- NOORIS.STUDIO: https://www.nooris.studio/event/krabbelgruppe
-- FBS Nürnberg (Evangelische Familien-Bildungsstätte): https://www.fbs-nuernberg.de/veranstaltung/babymassage-2/
-- Die Familienbande: https://www.diefamilienbande.de/hebammenleistungen/
-- HebammenZentrum Nürnberg: https://hebammenzentrum-nuernberg.de/
-- Hebamme Elef Schmidtkunz: https://www.hebamme-elef.de/index.php/kurse-und-termine
-- Hebamme ELEF Schmidtkunz: https://www.hebamme-elef.de/index.php/babymassage-nach-leboyer
-- Evang.-Luth. Kirchengemeinde Nürnberg-Eibach: https://eibach-evangelisch.de/portfolio-item/familienarbeit/
-- FBS Nürnberg (Familien-Bildungsstätte): https://www.fbs-nuernberg.de/die-fbs/konzept/
-- Evangelische Kirchengemeinde Nürnberg-Fischbach: https://fischbach-evangelisch.de/unsere-gemeinde/gruppen-kreise/
+- https://www.evangelische-termine.de/veranstaltungen?vid=836&itemsPerPage=10000
+- https://www.evangelische-termine.de/veranstaltungen?vid=821&itemsPerPage=10000
+- https://www.evangelische-termine.de/veranstaltungen?vid=825&itemsPerPage=10000
+- https://www.stadtteilnetzwerke-fuerth.de/
+- http://www.muetterzentrum-fuerth.de/index.php/kurse-kopie.html
+- http://www.kurz.de/de/
+- http://www.muetterzentrum-fuerth.de/index.php/mehrgenerationenhaus_muetterzentrum_fuerth_fabel.html
+- https://www.ebw-fuerth.de/veranstaltungen-in-den-mitgliedseinrichtungen/
+- https://www.fuerth.de/desktopdefault.aspx/tabid-39/287_read-4091/
+- http://www.sportbootausbildungszentrum.de/
+- https://www.hebammen-fuerth.de/
+- https://www.herzenskinder-fuerth.de/
+- http://www.hebammen-fuerth.de/Team/Rose-Bradfield
+- http://www.muetterzentrum-fuerth.de/index.php/fuer-erwachsene.html
+- https://www.kikudoo.com/windelhausla
+- https://www.kinderhaus-cadolzburg.de/Unser-Kursangebot/
+- https://freiraum-fuerth.de/Kurse-Gruppen-A-Z/
+- https://www.kikudoo.com/mawiba-mit-kathrin-furth
+- https://www.kikudoo.com/ninas_mawiba
+- https://www.drachenkinder-furth.de/de/kurse
+- https://www.lorenz-oberasbach.de/da-ist-was-los/familien
+- https://www.bindungsorientierte-familienbegleitung.de/fenkid-kurse-fuerth
+- http://www.familienzentrum-stein.de/angebot/musikgarten/
+- https://mtvstadeln-turnen.de/eltern_kind_turnen.htm
+- https://www.kilili.de/kurse
+- https://kinderhaus-cadolzburg.de
+- https://www.herzenskinder-fuerth.de/babykurse
+- http://www.familienzentrum-stein.de/krabbelgruppe/
+- http://cvjm-fuerth.de/angebote/kindergruppen/krabbelgruppe.html
+- https://www.veitsbronn-evangelisch.de/termine/gruppen
+- http://www.st-veit-veitsbronn.de/mutterkindgruppe.html
+- https://www.cvjm-fuerth.de/krabbelgruppe
+- https://www.maria-magdalena-fuerth.de/gemeindegruppen/krabbelgruppe
+- https://christkoenig-fuerth.de/menu-2-christkoenig-fierth/06-gruppen-und-kreise-christkoenig/krabbelgruppe
+- https://www.st-markus-oberasbach.de/system/files/dateien/oa_gb_8_web.pdf
+- https://sbfuerthwest.kirche-bamberg.de/menu-2-christkoenig-fierth/06-gruppen-und-kreise-christkoenig/krabbelgruppe
+- https://www.st-nikolaus-fuerth.de/gemeindeleben/eltern_kind_gruppe.html
+- https://www.stmichael-fuerth.de/unsere-gemeinde/miniclub
+- https://www.evangelische-termine.de/veranstaltungen?vid=1535&itemsPerPage=10000
+- http://www.keb-nuernberg.de/
+- http://www.kircheneintrittsstelle-nuernberg.de/
+- http://www.stmartha.de
+- https://www.evangelische-stadtakademie-nuernberg.de
+- https://kirchemitzukunft.de/index.html
+- https://www.evangelisch-in-langwasser.de/pgk-aktuelles.html
+- https://katholisch.de/dossier/122-kirchenjahr
+- https://www.kikudoo.com/windelhausla
+- https://www.kilili.de/kurse
+- https://www.kikudoo.com/sissioettl
+- https://www.kikudoo.com/thekla-familienberatung-anna-held
+- https://www.kikudoo.com/spass-im-wasser
+- https://www.nestherz.de/kurse-vor-ort/
+- https://www.st-lukas-nuernberg.de/category/gruppenkreise/kinder/
+- https://www.diefamilienbande.de/adresse/
+- https://wasserperle.info/schwimmkurse/babyschwimmen/
+- https://pfar-rer.de/roethenbach-nikodemuskirche/
+- https://diefamilienbande.de/index.php?Itemid=5&agb=38746&aid=29826&cid=43&formtemplate=ruecktritt&image=654&item_id=43&option=com_ext_form&titeltemplate=k2
+- https://hebammenzentrum-nuernberg.de/kurse/
+- https://www.nooris.studio/event/krabbelgruppe
+- https://www.fbs-nuernberg.de/veranstaltung/babymassage-2/
+- https://www.diefamilienbande.de/hebammenleistungen/
+- https://hebammenzentrum-nuernberg.de/
+- https://www.hebamme-elef.de/index.php/kurse-und-termine
+- https://www.hebamme-elef.de/index.php/babymassage-nach-leboyer
+- https://eibach-evangelisch.de/portfolio-item/familienarbeit/
+- https://www.fbs-nuernberg.de/die-fbs/konzept/
+- https://fischbach-evangelisch.de/unsere-gemeinde/gruppen-kreise/
 
 ### Eval: Suche Opus `high`, Lesen Opus `low`
 
@@ -214,22 +214,22 @@ Aufgenommen (ID, Fund-Adresse, erstes Angebot):
 - `tsv-katzwang-05-e-v`: https://home.tsv-katzwang.de/pages/abteilungen/turnen.php – Eltern-Kind-Turnen #1 (Dienstag, 15 Uhr), 05.01.2027
 - `evangelisch-lutherische-kirchengemeinde-kornburg`: https://www.kornburg.com/veranstaltungen-0 – Krabbelgruppe „Krabbelzwerge“, 13.01.2027
 
-Verworfen (Name, Adresse):
+Verworfen (Adresse):
 
-- Katholische Erwachsenenbildung MittenInFranken: http://www.keb-nuernberg.de/
-- Kircheneintrittsstelle: http://www.kircheneintrittsstelle-nuernberg.de/
-- Entscheiden und Handeln - Für eine Kirche mit Zukunft im Erzbistum Bamberg: https://kirchemitzukunft.de/index.html
-- Ökumenisches Trauer-Café in der Paul-Gerhardt-Kirche in Langwasser: https://www.evangelisch-in-langwasser.de/pgk-aktuelles.html
-- Hörlosengemeinde St. Jakobus - Hörgeschädigtenseelsorge Nürnberg: https://www.kgg-nuernberg.de/
-- eck-cafe.net: https://eck-cafe.net/
-- Kirchenjahr: https://katholisch.de/dossier/122-kirchenjahr
-- sbfuerthwest.kirche-bamberg.de: https://sbfuerthwest.kirche-bamberg.de/menu-2-christkoenig-fierth/06-gruppen-und-kreise-christkoenig/krabbelgruppe
-- sofa-stein.de: https://sofa-stein.de/index.html
-- lorenz-oberasbach.de: http://www.lorenz-oberasbach.de/miniclub
-- tsv-stein-1875.de: https://www.tsv-stein-1875.de/sportarten/eltern-kind-turnen/
-- sofa-stein.de: https://sofa-stein.de/angebote/kinderkurse/Eltern-Kind-Gruppen/uebersicht_eltern-kind-gruppen/
-- christkoenig-fuerth.de: https://christkoenig-fuerth.de/menu-2-christkoenig-fierth/06-gruppen-und-kreise-christkoenig/krabbelgruppe
-- lorenz-oberasbach.de: https://www.lorenz-oberasbach.de/da-ist-was-los/familien
+- http://www.keb-nuernberg.de/
+- http://www.kircheneintrittsstelle-nuernberg.de/
+- https://kirchemitzukunft.de/index.html
+- https://www.evangelisch-in-langwasser.de/pgk-aktuelles.html
+- https://www.kgg-nuernberg.de/
+- https://eck-cafe.net/
+- https://katholisch.de/dossier/122-kirchenjahr
+- https://sbfuerthwest.kirche-bamberg.de/menu-2-christkoenig-fierth/06-gruppen-und-kreise-christkoenig/krabbelgruppe
+- https://sofa-stein.de/index.html
+- http://www.lorenz-oberasbach.de/miniclub
+- https://www.tsv-stein-1875.de/sportarten/eltern-kind-turnen/
+- https://sofa-stein.de/angebote/kinderkurse/Eltern-Kind-Gruppen/uebersicht_eltern-kind-gruppen/
+- https://christkoenig-fuerth.de/menu-2-christkoenig-fierth/06-gruppen-und-kreise-christkoenig/krabbelgruppe
+- https://www.lorenz-oberasbach.de/da-ist-was-los/familien
 
 ### Die 58 Adressen, Nachlauf der offenen
 
@@ -248,26 +248,26 @@ Aufgenommen (ID, Fund-Adresse, erstes Angebot):
 - `tsv-altenfurt-e-v`: https://www.tsvaltenfurt.de/blog/2023/09/07/kinderturnen-termine/ – Eltern-Kind-Turnen ab 2 Jahren (Dienstag, 16 Uhr), 05.01.2027
 - `evang-luth-kirchengemeinde-veitsbronn`: https://www.veitsbronn-evangelisch.de/einladung-zur-krabbelgruppe – Krabbelgruppe Veitsbronn (Montagvormittag), 11.01.2027
 
-Verworfen (Name, Adresse):
+Verworfen (Adresse):
 
-- Katholische Erwachsenenbildung MittenInFranken: http://www.keb-nuernberg.de/
-- Kircheneintrittsstelle: http://www.kircheneintrittsstelle-nuernberg.de/
-- Ökumenisches Trauer-Café in der Paul-Gerhardt-Kirche in Langwasser: https://www.evangelisch-in-langwasser.de/pgk-aktuelles.html
-- Entscheiden und Handeln - Für eine Kirche mit Zukunft im Erzbistum Bamberg: https://kirchemitzukunft.de/index.html
-- Hörlosengemeinde St. Jakobus - Hörgeschädigtenseelsorge Nürnberg: https://www.kgg-nuernberg.de/
-- Cityseelsorge - Offene Kirche St. Klara: http://www.st-klara-nuernberg.de/
-- Offene Kirche St. Klara: https://www.st-klara-nuernberg.de/trauer
-- Katholische Hochschulgemeinde: http://www.khg-nuernberg.de/
-- Kirchenjahr: https://katholisch.de/dossier/122-kirchenjahr
-- vhs-veitsbronn.de: https://www.vhs-veitsbronn.de/kurse/junge-vhs/kurs/Babymassage-Beruehrung-mit-Respekt/262-7301-V
-- st-matthaeus-n.de: https://st-matthaeus-n.de/veranstaltung/krabbelgruppe-am-dienstag-15-09-26/
+- http://www.keb-nuernberg.de/
+- http://www.kircheneintrittsstelle-nuernberg.de/
+- https://www.evangelisch-in-langwasser.de/pgk-aktuelles.html
+- https://kirchemitzukunft.de/index.html
+- https://www.kgg-nuernberg.de/
+- http://www.st-klara-nuernberg.de/
+- https://www.st-klara-nuernberg.de/trauer
+- http://www.khg-nuernberg.de/
+- https://katholisch.de/dossier/122-kirchenjahr
+- https://www.vhs-veitsbronn.de/kurse/junge-vhs/kurs/Babymassage-Beruehrung-mit-Respekt/262-7301-V
+- https://st-matthaeus-n.de/veranstaltung/krabbelgruppe-am-dienstag-15-09-26/
 
 
 ## Messskript für die Adressen (D5.1)
 
-Lag nicht committet unter `scripts/pipeline/urls-messung.ts` in einem Klon. Nachmessung: `NUR=diakonie-fuerth.de,tv-fuerth-1860.de,st-karl-nuernberg.de,musikschule-fuerth.de,ebw-fuerth.de LLM_MODEL_EXTRACT=opus LLM_MODEL_FALLBACK=opus LLM_EFFORT_EXTRACT=low LLM_MODEL_DISCOVER=opus LLM_EFFORT_DISCOVER=high node scripts/pipeline/urls-messung.ts <Ausgabeordner>`. `../prov-alt.yaml` ist der Katalog vor den Einträgen von Hand; statt ihn zu lesen, genügt es, `ids` fest auf die 26 auszublendenden IDs zu setzen:
+Lag nicht committet unter `scripts/pipeline/urls-messung.ts` in einem Klon. Nachmessung: `NUR=diakonie-fuerth.de,tv-fuerth-1860.de,st-karl-nuernberg.de,musikschule-fuerth.de,ebw-fuerth.de LLM_MODEL_EXTRACT=opus LLM_MODEL_FALLBACK=opus LLM_EFFORT_EXTRACT=low LLM_MODEL_DISCOVER=opus LLM_EFFORT_DISCOVER=high node scripts/pipeline/urls-messung.ts <Ausgabeordner>`.
 
-`tsv-altenfurt tv-fuerth-1860 sg-fuerth-1903-turnen tsv-altenberg ev-katzwang ev-kornburg ev-heilig-geist-fuerth ev-st-michael-fuerth ev-st-paul-fuerth ev-veitsbronn ev-zirndorf-st-rochus sofa-stein familienzentrum-zirndorf vhs-zirndorf vhs-suedlicher-landkreis-fuerth vhs-veitsbronn musikschule-zirndorf bibertbad-babyschwimmen asv-fuerth-eltern-kind-turnen tsv-stein-1875 asv-veitsbronn-siegelsdorf cvjm-zirndorf-eltern-kind-gruppe kath-st-johannes-oberasbach montessori-kita-fuerth-krabbelgruppe diakonie-fuerth bella-und-familie`
+Gegenüber den Läufen unten ist `musikschule-fuerth` zusätzlich ausgeblendet, sonst verwirft der Vorfilter die Adresse als bekannt. Zweige für andere Messungen sind entfernt; so bereinigt lief das Skript nur bis zur Vorbereitung (`NUR_VORBEREITEN=1`).
 
 ```ts
 // Messung D5.1, nicht committet: die 58 beurteilten Fund-Adressen durch Bewerten, Beweis und beide Richter
@@ -288,7 +288,6 @@ import { hostQueue } from "./io/host-queue.ts";
 import { crawlFetcher } from "./io/site-crawl.ts";
 import { DISCOVER_BRAKES } from "./lib/cost.ts";
 import { hideProviders } from "./lib/discover.ts";
-import { parse } from "yaml";
 import { networkCount } from "./lib/shared-hosts.ts";
 import { hostOf } from "./lib/url.ts";
 
@@ -302,34 +301,48 @@ const finds = all.slice(0, Number(max)).map((u) => ({
   warum: "Fund eines früheren Laufs",
   quelle: "suche:messung",
 }));
-// Seit dem Urteil von Hand eingetragen: für die Messung wieder unbekannt. Dazu die sechs Dubletten unter anderem Namen
-const urteile = JSON.parse(readFileSync("evals/discover-urteile.json", "utf8")).urteile;
-const passend = new Set(all.filter((u) => urteile[u].urteil === "passend").map((u) => hostOf(u.startsWith("http") ? u : `https://${u}`)));
-const before = new Set(parse(readFileSync("../prov-alt.yaml", "utf8")).map((p: { id: string }) => p.id));
+// Seit dem Urteil von Hand eingetragen: für die Messung wieder unbekannt
+const ids = [
+  "tsv-altenfurt",
+  "tv-fuerth-1860",
+  "sg-fuerth-1903-turnen",
+  "tsv-altenberg",
+  "ev-katzwang",
+  "ev-kornburg",
+  "ev-heilig-geist-fuerth",
+  "ev-st-michael-fuerth",
+  "ev-st-paul-fuerth",
+  "ev-veitsbronn",
+  "ev-zirndorf-st-rochus",
+  "sofa-stein",
+  "familienzentrum-zirndorf",
+  "vhs-zirndorf",
+  "vhs-suedlicher-landkreis-fuerth",
+  "vhs-veitsbronn",
+  "musikschule-zirndorf",
+  "bibertbad-babyschwimmen",
+  "asv-fuerth-eltern-kind-turnen",
+  "tsv-stein-1875",
+  "asv-veitsbronn-siegelsdorf",
+  "cvjm-zirndorf-eltern-kind-gruppe",
+  "kath-st-johannes-oberasbach",
+  "montessori-kita-fuerth-krabbelgruppe",
+  "diakonie-fuerth",
+  "bella-und-familie",
+  "musikschule-fuerth",
+];
 const catalog = readCatalog();
-const isTwinRun = process.env["DUBLETTEN"] !== undefined;
-const parishes = ["ev-st-paul-fuerth", "ev-oberasbach"];
-const isParishRun = process.env["GEMEINDEN"] !== undefined;
-const ids = isParishRun ? parishes : isTwinRun ? [] : catalog.filter((p) => !before.has(p.id) && p.role === "anbieter" && [p.url, ...p.programme.map((g) => g.url)].some((u) => passend.has(hostOf(u)))).map((p) => p.id);
-const dataDir = join(process.cwd(), "..", isParishRun ? "daten-gemeinden" : isTwinRun ? "daten-dubletten" : "daten-messung");
+const dataDir = join(process.cwd(), "..", "daten-messung");
 rmSync(dataDir, { recursive: true, force: true });
 mkdirSync(dataDir);
 cpSync("data", dataDir, { recursive: true });
 const text = readFileSync("data/providers.yaml", "utf8");
-const cut = ids.length > 0 ? hideProviders(catalog, text, ids) : { text };
+const cut = hideProviders(catalog, text, ids);
 writeFileSync(join(dataDir, "providers.yaml"), cut.text);
 const offers = JSON.parse(readFileSync("data/offers.json", "utf8"));
 writeFileSync(join(dataDir, "offers.json"), JSON.stringify({ ...offers, offers: offers.offers.filter((x: { providerId: string }) => !ids.includes(x.providerId)) }));
 for (const id of ids) rmSync(join(dataDir, "raw", `${id}.json`), { force: true });
 console.log("ausgeblendet", ids.length, ids.join(" "));
-if (isParishRun) {
-  finds.length = 0;
-  for (const [vid, name] of [["817", "Ev.-Luth. Kirchengemeinde St. Paul, Fürth"], ["3338", "Ev.-Luth. Kirchengemeinden Oberasbach"]])
-    finds.push({ url: `https://www.evangelische-termine.de/veranstaltungen?vid=${vid}&itemsPerPage=10000`, name: name ?? "", warum: "Krabbelgruppe im Sammelkalender evtermine", quelle: "sammelkalender:evtermine" });
-}
-if (isTwinRun) finds.length = 0;
-if (isTwinRun) for (const d of JSON.parse(readFileSync("../dubletten.json", "utf8"))) finds.push({ ...d, quelle: "suche:messung" });
-if (process.env["PAUSE"]) finds.splice(0, finds.length, { url: "https://www.maria-magdalena-fuerth.de/gemeindegruppen/krabbelgruppe", name: "Ev.-Luth. Kirchengemeinde Maria-Magdalena Fürth", warum: "Krabbelgruppe", quelle: "suche:messung" });
 const nur = process.env["NUR"]?.split(",");
 if (nur) finds.splice(0, finds.length, ...finds.filter((f) => nur.some((n) => f.url.includes(n))));
 if (nur?.includes("musikschule-fuerth.de") && !finds.some((f) => f.url.includes("musikschule-fuerth"))) finds.push({ url: "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/", name: "Musikschule Fürth", warum: "Eltern-Kind-Kurse", quelle: "suche:messung" });
